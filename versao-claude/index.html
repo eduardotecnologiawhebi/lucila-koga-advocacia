@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucila Koga Advocacia · Araçatuba/SP</title>
+<meta name="claude:search" content="Protótipo de site institucional de um escritório de advocacia em Araçatuba/SP. Apresenta o escritório, áreas de atuação em Direito Civil e do Trabalho, etapas do atendimento, trajetória institucional, dúvidas frequentes e contato. Visual editorial em marfim, verde-escuro e cobre.">
+<meta name="description" content="Lucila Koga Advocacia — atuação em Direito Civil e do Trabalho em Araçatuba e região. Atendimento pessoal, comunicação clara e acompanhamento próximo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14231f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14231f;        /* verde-tinta */
+  --ink-2:#2a3b36;
+  --paper:#f6f2ea;      /* marfim */
+  --paper-2:#ede6d8;
+  --line:#d9cfbd;
+  --copper:#a8683a;     /* cobre */
+  --copper-2:#c98d5e;
+  --muted:#6b6a62;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4vw,3.1rem);margin:.5rem 0 1.2rem}
+h2 em,h1 em{font-style:italic;color:var(--copper)}
+p.lead{font-size:1.1rem;color:var(--ink-2);max-width:60ch}
+section{padding:110px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:500;font-size:.95rem;text-decoration:none;transition:.25s}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--copper)}
+.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.todo{outline:1.5px dashed var(--copper);outline-offset:4px;border-radius:4px}
+.todo-tag{display:inline-block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;background:#f3e2d2;color:var(--copper);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle;font-family:var(--sans);font-weight:600}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(246,242,234,.92);backdrop-filter:blur(10px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono{width:42px;height:42px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.05rem;letter-spacing:.02em}
+.brand b{font-family:var(--serif);font-weight:500;font-size:1.12rem;display:block;line-height:1}
+.brand small{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+nav ul{display:flex;gap:32px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-size:.9rem;color:var(--ink-2)}
+nav a:hover{color:var(--copper)}
+nav .btn{padding:10px 20px;color:var(--paper)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:32px;height:32px}
+.burger span{display:block;height:1.5px;background:var(--ink);margin:6px 0;transition:.3s}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6vw,5rem);font-weight:300;margin:1.2rem 0 1.5rem}
+.hero .lead{margin-bottom:2.2rem}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:40px;margin-top:3.2rem;padding-top:2rem;border-top:1px solid var(--line)}
+.hero-meta div b{font-family:var(--serif);font-size:1.9rem;font-weight:400;display:block;line-height:1}
+.hero-meta div span{font-size:.8rem;color:var(--muted)}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:220px 220px 6px 6px;background:linear-gradient(160deg,var(--ink) 0%,#24413a 100%);overflow:hidden;display:grid;place-items:center}
+.portrait::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,141,94,.45);border-radius:210px 210px 2px 2px}
+.portrait .ph{color:var(--copper-2);text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;z-index:1}
+.portrait .ph b{display:block;font-family:var(--serif);font-size:5rem;font-weight:300;letter-spacing:0;text-transform:none;color:var(--paper);line-height:1;margin-bottom:10px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.credito{font-size:.74rem;color:var(--muted);text-align:right;margin-top:10px}.credito a{color:var(--copper)}
+.badge{position:absolute;left:-34px;bottom:46px;background:var(--paper);border:1px solid var(--line);padding:16px 20px;border-radius:6px;box-shadow:0 20px 40px -20px rgba(20,35,31,.35);max-width:230px}
+.badge small{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);font-weight:600}
+.badge p{font-family:var(--serif);font-size:1.02rem;line-height:1.3;margin-top:4px}
+
+/* Sobre */
+.sobre{background:var(--paper-2)}
+.sobre-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+.sobre blockquote{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:300;line-height:1.3;font-style:italic;border-left:2px solid var(--copper);padding-left:28px;margin-top:2rem}
+.sobre p+p{margin-top:1.1rem}
+.valores{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:3rem;border:1px solid var(--line)}
+.valores div{background:var(--paper);padding:26px 22px}
+.valores h3{font-size:1.25rem;margin-bottom:.4rem}
+.valores p{font-size:.9rem;color:var(--muted)}
+
+/* Atuação */
+.areas{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:3.5rem}
+.area{background:#fff;border:1px solid var(--line);border-radius:8px;padding:44px 40px;position:relative;transition:.3s}
+.area:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(20,35,31,.3)}
+.area .num{font-family:var(--serif);font-size:.95rem;color:var(--copper)}
+.area h3{font-size:2rem;margin:.6rem 0 1rem}
+.area>p{color:var(--ink-2);margin-bottom:1.4rem}
+.area ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.area li{font-size:.92rem;padding-left:18px;position:relative}
+.area li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--copper)}
+.areas-note{margin-top:1.6rem;font-size:.88rem;color:var(--muted)}
+
+/* Atendimento */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:3.5rem;counter-reset:p}
+.passo{padding:0 26px 0 0;position:relative}
+.passo::before{counter-increment:p;content:"0" counter(p);font-family:var(--serif);font-size:3rem;font-weight:300;color:var(--copper);display:block;line-height:1;margin-bottom:1rem}
+.passo::after{content:"";position:absolute;top:26px;left:80px;right:20px;height:1px;background:var(--line)}
+.passo:last-child::after{display:none}
+.passo h3{font-size:1.3rem;margin-bottom:.5rem}
+.passo p{font-size:.92rem;color:var(--muted)}
+
+/* Trajetória */
+.traj{background:var(--ink);color:var(--paper)}
+.traj .eyebrow{color:var(--copper-2)}
+.traj h2 em{color:var(--copper-2)}
+.traj .lead{color:#c9cfc8}
+.timeline{margin-top:4rem;position:relative}
+.timeline::before{content:"";position:absolute;left:150px;top:6px;bottom:6px;width:1px;background:rgba(246,242,234,.18)}
+.tl{display:grid;grid-template-columns:150px 1fr;gap:0 48px;padding-bottom:3rem;position:relative}
+.tl:last-child{padding-bottom:0}
+.tl .ano{font-family:var(--serif);font-size:1.7rem;font-weight:300;color:var(--copper-2);line-height:1}
+.tl .txt{position:relative;padding-left:0}
+.tl .txt::before{content:"";position:absolute;left:-53px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:1.5px solid var(--copper-2)}
+.tl h3{font-size:1.4rem;margin-bottom:.4rem}
+.tl p{color:#c9cfc8;font-size:.95rem;max-width:62ch}
+.tl .fonte{display:inline-block;margin-top:.5rem;font-size:.75rem;color:var(--copper-2);text-decoration:none;border-bottom:1px solid rgba(201,141,94,.4)}
+.tl.todo{outline-color:var(--copper-2)}
+.tl .todo-tag{background:rgba(201,141,94,.2);color:var(--copper-2)}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{font-family:var(--serif);font-size:1.25rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--copper);font-size:1.6rem;line-height:1;transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:.9rem;color:var(--ink-2);max-width:62ch}
+
+/* Contato */
+.contato{background:var(--paper-2)}
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.canais{display:grid;gap:14px;margin-top:2rem}
+.canal{display:flex;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px;text-decoration:none;transition:.2s}
+.canal:hover{border-color:var(--copper)}
+.canal .ic{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex-shrink:0}
+.canal small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.canal b{display:block;font-weight:500}
+form{background:#fff;border:1px solid var(--line);border-radius:8px;padding:38px}
+form h3{font-size:1.6rem;margin-bottom:.4rem}
+form>p{font-size:.9rem;color:var(--muted);margin-bottom:1.6rem}
+label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.04em;margin-bottom:6px;color:var(--ink-2)}
+input,select,textarea{width:100%;font:inherit;font-size:.95rem;padding:13px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);margin-bottom:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-offset:1px;border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.aviso{font-size:.78rem;color:var(--muted);margin:-4px 0 18px;display:flex;gap:8px}
+form .btn{width:100%;justify-content:center;border:0;cursor:pointer}
+
+/* Footer */
+footer{background:var(--ink);color:#aab3ad;padding:64px 0 34px;font-size:.88rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .mono{border-color:var(--copper-2);color:var(--paper)}
+footer .brand b{color:var(--paper)}
+footer h4{font-family:var(--serif);font-weight:400;color:var(--paper);font-size:1.1rem;margin-bottom:.8rem}
+footer ul{list-style:none;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:var(--copper-2)}
+.legal{padding-top:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.76rem}
+
+.wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#1f7a4d;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);z-index:40;transition:.2s}
+.wa:hover{transform:scale(1.07)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:960px){
+  section{padding:80px 0}
+  .hero-grid,.sobre-grid,.faq-grid,.contato-grid{grid-template-columns:1fr;gap:50px}
+  .portrait{max-width:380px;margin:0 auto}
+  .badge{left:0}
+  .areas{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr 1fr;gap:40px}
+  .passo::after{display:none}
+  .foot{grid-template-columns:1fr}
+  nav ul{position:fixed;inset:78px 0 auto 0;background:var(--paper);flex-direction:column;padding:30px;gap:22px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.35s}
+  nav ul.open{transform:none}
+  .burger{display:block}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .valores,.row{grid-template-columns:1fr}
+  .area{padding:32px 26px}.area ul{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr}
+  .timeline::before{left:6px}
+  .tl{grid-template-columns:1fr;padding-left:34px;gap:8px}
+  .tl .txt::before{left:-33px;top:-30px}
+  .hero-meta{gap:24px;flex-wrap:wrap}
+  form{padding:26px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Lucila Koga Advocacia — início">
+      <span class="mono">LK</span>
+      <span><b>Lucila Koga</b><small>Advocacia</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+      <ul id="menu">
+        <li><a href="#escritorio">O escritório</a></li>
+        <li><a href="#atuacao">Atuação</a></li>
+        <li><a href="#atendimento">Atendimento</a></li>
+        <li><a href="#trajetoria">Trajetória</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li><a href="#contato" class="btn btn-primary">Fale conosco</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Advocacia · Araçatuba/SP</span>
+      <h1>Orientação jurídica <em>clara</em>, atendimento <em>próximo</em>.</h1>
+      <p class="lead">Atuação em Direito Civil e do Trabalho para pessoas e empresas de Araçatuba e região — com escuta atenta, linguagem acessível e acompanhamento em cada etapa.</p>
+      <div class="hero-ctas">
+        <a href="#contato" class="btn btn-primary">Agendar uma conversa →</a>
+        <a href="#atuacao" class="btn btn-ghost">Áreas de atuação</a>
+      </div>
+      <div class="hero-meta">
+        <div><b class="todo">20+</b><span>anos de advocacia <span class="todo-tag">confirmar</span></span></div>
+        <div><b>2022–24</b><span>Presidente da OAB Araçatuba</span></div>
+        <div><b>28ª</b><span>Subseção OAB SP</span></div>
+      </div>
+    </div>
+    <div class="reveal" style="position:relative">
+      <div class="portrait">
+        <img src="assets/lucila-koga.webp" alt="Dra. Lucila Koga, de blazer preto, sentada">
+      </div>
+      <p class="credito">Foto: Divulgação · <a href="https://sampi.net.br/aracatuba/noticias/2051067/aracatuba/2022/03/primeira-mulher-presidente-da-oab-de-aracatuba-quer-unir-classe-advocaticia" target="_blank" rel="noopener">Folha da Região, 2022</a></p>
+      <div class="badge">
+        <small>Dra. Lucila Koga</small>
+        <p>Primeira mulher a presidir a OAB Araçatuba</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESCRITÓRIO -->
+<section class="sobre" id="escritorio">
+  <div class="wrap sobre-grid">
+    <div class="reveal">
+      <span class="eyebrow">O escritório</span>
+      <h2>Conhecimento da realidade <em>local</em>.</h2>
+      <blockquote>“Cada caso começa por entender a pessoa por trás dele.”</blockquote>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:.8rem">Frase ilustrativa — substituir por uma fala real da Dra. Lucila.</p>
+    </div>
+    <div class="reveal">
+      <p class="lead">Lucila Ruriko Koga Gomes dos Santos advoga em Araçatuba, onde construiu sua carreira atendendo clientes da cidade e da região.</p>
+      <p>Além da atuação em escritório, dedicou anos à representação institucional da advocacia: presidiu a 28ª Subseção da OAB SP na gestão 2022–2024, período em que representou a classe junto ao Tribunal Regional Federal da 3ª Região e conduziu a reinauguração da Casa da Advocacia de Araçatuba, reformada com foco em acessibilidade.</p>
+      <p>Essa vivência se reflete no dia a dia do escritório: conhecimento das varas e tribunais da região, relacionamento respeitoso com todos os atores do processo e compromisso com a ética profissional.</p>
+      <div class="valores">
+        <div><h3>Clareza</h3><p>Explicações sem juridiquês sobre riscos, prazos e caminhos possíveis.</p></div>
+        <div><h3>Proximidade</h3><p>Atendimento pessoal e retorno sobre cada movimentação relevante.</p></div>
+        <div><h3>Ética</h3><p>Atuação responsável, sem promessas de resultado.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATUAÇÃO -->
+<section id="atuacao">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Áreas de atuação</span>
+      <h2>Onde podemos <em>ajudar</em>.</h2>
+      <p class="lead">Consultoria preventiva e atuação em processos judiciais e extrajudiciais.</p>
+    </div>
+    <div class="areas">
+      <article class="area reveal">
+        <span class="num">01</span>
+        <h3>Direito Civil</h3>
+        <p>Relações entre pessoas e empresas: contratos, obrigações, responsabilidade e reparação de danos.</p>
+        <ul>
+          <li>Contratos e revisão contratual</li>
+          <li>Cobranças e execuções</li>
+          <li>Indenizações por danos</li>
+          <li>Direito do consumidor</li>
+          <li>Juizado Especial Cível</li>
+          <li>Acordos extrajudiciais</li>
+        </ul>
+      </article>
+      <article class="area reveal">
+        <span class="num">02</span>
+        <h3>Direito do Trabalho</h3>
+        <p>Orientação para trabalhadores e empregadores, da contratação ao encerramento do vínculo.</p>
+        <ul>
+          <li>Verbas rescisórias</li>
+          <li>Horas extras e jornada</li>
+          <li>Reconhecimento de vínculo</li>
+          <li>Acidente e doença ocupacional</li>
+          <li>Assessoria a empregadores</li>
+          <li>Audiências e acordos</li>
+        </ul>
+      </article>
+    </div>
+    <p class="areas-note reveal">Sub-itens sugeridos com base nas áreas informadas — <b>validar com a cliente</b> e incluir outras áreas (ex.: Família, Previdenciário), se houver.</p>
+  </div>
+</section>
+
+<!-- ATENDIMENTO -->
+<section id="atendimento" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Como funciona</span>
+      <h2>O atendimento, <em>passo a passo</em>.</h2>
+    </div>
+    <div class="passos">
+      <div class="passo reveal"><h3>Primeiro contato</h3><p>Envie uma mensagem com seu nome e o assunto, de forma resumida. Não é preciso mandar documentos nesta etapa.</p></div>
+      <div class="passo reveal"><h3>Conversa inicial</h3><p>Agendamos um horário, presencial ou online, para entender a situação com calma.</p></div>
+      <div class="passo reveal"><h3>Análise e proposta</h3><p>Você recebe uma explicação clara dos caminhos possíveis e das condições de contratação.</p></div>
+      <div class="passo reveal"><h3>Acompanhamento</h3><p>Durante o caso, você é informado sobre cada etapa importante e pode tirar dúvidas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAJETÓRIA -->
+<section class="traj" id="trajetoria">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Trajetória institucional</span>
+      <h2>Compromisso com a <em>advocacia</em>.</h2>
+      <p class="lead">Atuação na OAB de Araçatuba em diferentes funções ao longo dos anos.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal todo">
+        <div class="ano">2018</div>
+        <div class="txt"><h3>Diretoria da Subseção <span class="todo-tag">confirmar</span></h3><p>Secretária-adjunta da OAB Araçatuba.</p></div>
+      </div>
+      <div class="tl reveal todo">
+        <div class="ano">2019</div>
+        <div class="txt"><h3>Vice-presidência <span class="todo-tag">confirmar</span></h3><p>Vice-presidente da 28ª Subseção da OAB SP.</p></div>
+      </div>
+      <div class="tl reveal">
+        <div class="ano">2022</div>
+        <div class="txt"><h3>Presidência da OAB Araçatuba</h3><p>Torna-se a primeira mulher a presidir a 28ª Subseção da OAB SP, na gestão 2022–2024. Em novembro, recebe a presidente do TRF3, desembargadora federal Marisa Santos, no projeto Presidência Itinerante.</p><a class="fonte" href="https://sampi.net.br/aracatuba/noticias/2051067/aracatuba/2022/03/primeira-mulher-presidente-da-oab-de-aracatuba-quer-unir-classe-advocaticia" target="_blank" rel="noopener">Fonte: Folha da Região ↗</a> &nbsp; <a class="fonte" href="https://web.trf3.jus.br/noticias/Noticiar/ExibirNoticia/420006-presidencia-itinerante-em-aracatuba-desembargadora" target="_blank" rel="noopener">Fonte: TRF3 ↗</a></div>
+      </div>
+      <div class="tl reveal">
+        <div class="ano">2024</div>
+        <div class="txt"><h3>Nova Casa da Advocacia</h3><p>Conduz a reinauguração da sede da OAB Araçatuba, reformada com melhorias de acessibilidade, com a presença da diretoria da OAB SP e da CAASP.</p><a class="fonte" href="https://www.oabsp.org.br/jornaldaadvocacia/24-06-17-0922-a-advocacia-quer-ver-resultado-diz-presidente-da-oab-sp" target="_blank" rel="noopener">Fonte: OAB SP ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Antes do <em>primeiro contato</em>.</h2>
+      <p class="lead">Respostas rápidas para quem está procurando orientação jurídica.</p>
+    </div>
+    <div class="reveal">
+      <details open><summary>Preciso levar documentos na primeira conversa?</summary><p>Não necessariamente. No primeiro contato, basta explicar o assunto de forma geral. Se houver documentos importantes, indicaremos quais trazer e como enviar com segurança.</p></details>
+      <details><summary>O atendimento pode ser online?</summary><p>Sim. As conversas podem ser presenciais, no escritório em Araçatuba, ou por videochamada, conforme sua preferência.</p></details>
+      <details><summary>Atendem cidades da região?</summary><p>Sim. Atendemos clientes de Araçatuba e municípios vizinhos. Processos eletrônicos permitem acompanhamento à distância.</p></details>
+      <details><summary>Como são definidos os honorários?</summary><p>Os honorários são combinados após a análise do caso, por contrato escrito, observando a Tabela de Honorários da OAB SP.</p></details>
+      <details><summary>Vocês garantem o resultado da ação?</summary><p>Nenhum advogado pode garantir resultado. O compromisso é com uma atuação técnica, diligente e transparente em todas as etapas.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="wrap contato-grid">
+    <div class="reveal">
+      <span class="eyebrow">Contato</span>
+      <h2>Vamos <em>conversar</em>?</h2>
+      <p class="lead">Envie uma mensagem com seu nome, o assunto em linhas gerais e o melhor horário para retorno.</p>
+      <div class="canais">
+        <a class="canal todo" href="#" aria-label="WhatsApp">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.5-1-1.6-1-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.4 0 .6l-.4.6-.4.5c-.2.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></span>
+          <span><small>WhatsApp <span class="todo-tag">inserir</span></small><b>(18) 9____-____</b></span>
+        </a>
+        <a class="canal todo" href="#" aria-label="E-mail">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span><small>E-mail <span class="todo-tag">inserir</span></small><b>contato@____.adv.br</b></span>
+        </a>
+        <div class="canal todo">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><small>Endereço <span class="todo-tag">inserir</span></small><b>Rua ______, nº __ · Araçatuba/SP</b></span>
+        </div>
+        <div class="canal todo">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span><small>Horário <span class="todo-tag">inserir</span></small><b>Seg. a sex. · __h às __h</b></span>
+        </div>
+      </div>
+    </div>
+    <form class="reveal" onsubmit="return enviar(event)">
+      <h3>Envie sua mensagem</h3>
+      <p>Retornamos em até 1 dia útil.</p>
+      <div class="row">
+        <div><label for="nome">Nome</label><input id="nome" required autocomplete="name"></div>
+        <div><label for="tel">Telefone / WhatsApp</label><input id="tel" type="tel" required autocomplete="tel"></div>
+      </div>
+      <label for="area">Assunto</label>
+      <select id="area"><option>Direito Civil</option><option>Direito do Trabalho</option><option>Outro assunto</option></select>
+      <label for="msg">Resumo (opcional)</label>
+      <textarea id="msg" rows="4" placeholder="Descreva brevemente, sem dados sensíveis."></textarea>
+      <p class="aviso">🔒 Não envie documentos ou informações confidenciais por este formulário.</p>
+      <button class="btn btn-primary" type="submit">Enviar mensagem →</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#inicio" class="brand"><span class="mono">LK</span><span><b>Lucila Koga</b><small>Advocacia</small></span></a>
+        <p style="margin-top:1.2rem;max-width:36ch">Lucila Ruriko Koga Gomes dos Santos<br>OAB/SP <span class="todo">223.116</span> <span class="todo-tag">confirmar</span></p>
+      </div>
+      <div><h4>Navegação</h4><ul><li><a href="#escritorio">O escritório</a></li><li><a href="#atuacao">Atuação</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#contato">Contato</a></li></ul></div>
+      <div><h4>Atendimento</h4><ul><li>Araçatuba/SP e região</li><li>Presencial ou online</li><li><a href="#" class="todo">Política de Privacidade</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="ano"></span> Lucila Koga Advocacia. Todos os direitos reservados.</span>
+      <span>Conteúdo de caráter informativo, conforme o Código de Ética e o Provimento 205/2021 do CFOAB.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa todo" href="#" aria-label="Falar pelo WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.5-1-1.6-1-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.4 0 .6l-.4.6-.4.5c-.2.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<script>
+// Para remover todos os marcadores de "a confirmar" na versão final: apague .todo e .todo-tag do CSS.
+document.getElementById('ano').textContent=new Date().getFullYear();
+const h=document.querySelector('header');
+addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>30),{passive:true});
+const b=document.querySelector('.burger'),m=document.getElementById('menu');
+b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function enviar(e){
+  e.preventDefault();
+  const f=e.target;f.innerHTML='<h3>Mensagem recebida (protótipo)</h3><p>Na versão final, este formulário enviará sua mensagem direto para o WhatsApp do escritório.</p>';
+  return false;
+}
+</script>
+</body>
+</html>
